@@ -24,9 +24,28 @@ Code, prompts, configurations, per-question predictions and source data for the 
 
 The DDR lesion-segmentation images and masks are **not** redistributed here. `DDR_run.ipynb` downloads them from the Hugging Face dataset `ctmedtech/DDR-dataset` (CC BY 4.0; original dataset: Li et al., *Information Sciences* 2019). The official 383/149/225 train/validation/test split is used.
 
-## Model checkpoints
+## Model weights
 
-The trained weights (about 47 MB each) are attached to the GitHub release: `segmenter_<run>.pt` for each of the 18 runs in `configs/` (e.g. `segmenter_base_s42.pt` is the primary model) and `gradcam_classifier_s42.pt` for the Grad-CAM baseline.
+`weights/` holds the four trained models behind the paper's main results (about 47 MB each; checksums in `weights/SHA256SUMS`):
+
+| File | Model | Used for |
+|---|---|---|
+| `segmenter_base_s42.pt` | DeepLabV3+ / EfficientNet-B3, BCE + Dice loss, seed 42 (epoch 37) | Primary pipeline: Tables 1–6, 12–15 |
+| `segmenter_full_s42.pt` | Reasoner-aligned full objective (λ∃ = λloc = λcf = 0.5, k = 4), seed 42 (epoch 39) | Table 10, seed-42 row of Tables 7–8 |
+| `segmenter_lam_e025_l050_k16_s42.pt` | Sensitivity variant (λ∃ = 0.25, k = 16), seed 42 | Seed-42 row of the k = 16 variant |
+| `gradcam_classifier_s42.pt` | Lesion-presence classifier for the Grad-CAM baseline | Table 12 |
+
+The remaining loss-ablation checkpoints (seeds 43–44 and the sweep) can be retrained from `configs/`. Their per-question predictions are in `predictions/loss_ablation_runs/`.
+
+```python
+import torch, segmentation_models_pytorch as smp
+ck = torch.load("weights/segmenter_base_s42.pt", map_location="cpu", weights_only=False)
+model = smp.DeepLabV3Plus(encoder_name="efficientnet-b3", encoder_weights=None, in_channels=3, classes=4, activation=None)
+model.load_state_dict(ck["model"])
+model.eval()
+# input: RGB resized to 768x768, ImageNet mean/std normalisation; output channels MA, HE, EX, SE; threshold sigmoid at 0.5
+print(ck["epoch"], ck["config"])
+```
 
 ## Reproducing the experiments
 
