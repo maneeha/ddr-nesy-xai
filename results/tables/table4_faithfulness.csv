@@ -1,0 +1,6 @@
+System,Intervention,Cited removal flip,Control removal flip,Gap,Gap 95% CI,n
+Neuro-symbolic (ours),erase lesion pixels in image,0.7047308319738989,0.0,0.7047308319738989,"[0.683, 0.762]",613
+Qwen3-VL-8B (image + predicted ROIs),remove ROIs from evidence,1.0,0.0,1.0,"[1.000, 1.000]",459
+InternVL3.5-8B (image + predicted ROIs),remove ROIs from evidence,1.0,0.0,1.0,"[1.000, 1.000]",459
+Lingshu-7B (medical) (image + predicted ROIs),remove ROIs from evidence,1.0,0.0,1.0,"[1.000, 1.000]",459
+LLaVA-Med-v1.5-7B (medical) (image + predicted ROIs),remove ROIs from evidence,1.0,0.0,1.0,"[1.000, 1.000]",459

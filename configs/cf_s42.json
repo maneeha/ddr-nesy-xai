@@ -1,0 +1,23 @@
+{
+  "repo_id": "ctmedtech/DDR-dataset",
+  "seed": 42,
+  "image_size": 768,
+  "batch_size": 4,
+  "epochs": 80,
+  "early_stopping_patience": 12,
+  "learning_rate": 0.0002,
+  "weight_decay": 0.0001,
+  "encoder": "efficientnet-b3",
+  "min_component_pixels": 6,
+  "threshold": 0.5,
+  "use_amp": true,
+  "download_grading_images": false,
+  "run_training": true,
+  "run_vlm": false,
+  "vlm_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "lambda_exist": 0.0,
+  "lambda_loc": 0.0,
+  "lambda_cf": 0.5,
+  "topk": 4,
+  "cf_dilation": 3
+}
