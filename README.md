@@ -26,7 +26,7 @@ The DDR lesion-segmentation images and masks are **not** redistributed here. `DD
 
 ## Model checkpoints
 
-The trained segmenter weights (about 87 MB each) are too large for this repository and are attached to the GitHub release.
+The trained weights (about 47 MB each) are attached to the GitHub release: `segmenter_<run>.pt` for each of the 18 runs in `configs/` (e.g. `segmenter_base_s42.pt` is the primary model) and `gradcam_classifier_s42.pt` for the Grad-CAM baseline.
 
 ## Reproducing the experiments
 
