@@ -26,7 +26,7 @@ The DDR lesion-segmentation images and masks are **not** redistributed here. `DD
 
 ## Model weights
 
-`weights/` holds the four trained models behind the paper's main results (about 47 MB each; checksums in `weights/SHA256SUMS`):
+`weights/` holds all 19 trained models (about 47 MB each; checksums in `weights/SHA256SUMS`). The four behind the main results are:
 
 | File | Model | Used for |
 |---|---|---|
@@ -35,7 +35,7 @@ The DDR lesion-segmentation images and masks are **not** redistributed here. `DD
 | `segmenter_lam_e025_l050_k16_s42.pt` | Sensitivity variant (λ∃ = 0.25, k = 16), seed 42 | Seed-42 row of the k = 16 variant |
 | `gradcam_classifier_s42.pt` | Lesion-presence classifier for the Grad-CAM baseline | Table 12 |
 
-The remaining loss-ablation checkpoints (seeds 43–44 and the sweep) can be retrained from `configs/`. Their per-question predictions are in `predictions/loss_ablation_runs/`.
+The other 15 are `segmenter_<run>.pt`, one per loss-ablation and sweep run, where `<run>` matches the file name in `configs/` (for example `segmenter_full_s43.pt` uses `configs/full_s43.json`). Their per-question predictions are in `predictions/loss_ablation_runs/<run>/`. The repository is about 870 MB in total.
 
 ```python
 import torch, segmentation_models_pytorch as smp
